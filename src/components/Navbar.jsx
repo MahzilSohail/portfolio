@@ -38,9 +38,9 @@ export default function Navbar({
     { label: 'Core', href: '#home', id: 'home' },
     { label: 'About', href: '#about', id: 'about' },
     { label: 'Projects', href: '#projects', id: 'projects' },
-    { label: 'Skills 3D', href: '#skills', id: 'skills' },
+    { label: 'Skills', href: '#skills', id: 'skills' },
     { label: 'Experience', href: '#experience', id: 'experience' },
-    { label: 'Honors', href: '#achievements', id: 'achievements' },
+    { label: 'Achievements', href: '#achievements', id: 'achievements' },
     { label: 'Testimonials', href: '#testimonials', id: 'testimonials' },
     { label: 'Contact', href: '#contact', id: 'contact', isContactBtn: true }
   ];

@@ -492,9 +492,9 @@ export default function Hero3DCanvas({ onSelectNode }) {
         </span>
       </div>
 
-      <div className="hero-3d-hint">
+      {/* <div className="hero-3d-hint">
         <span>Touch &amp; Drag in 360° • Click node to inspect</span>
-      </div>
+      </div> */}
     </div>
   );
 }

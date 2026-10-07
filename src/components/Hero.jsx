@@ -186,7 +186,7 @@ export default function Hero({ onOpenHUD }) {
               }}
             >
               <Box className="w-4 h-4" />
-              <span>3D Quantum Core</span>
+              <span>3D Interactive Core</span>
             </button>
             <button
               className={`mode-btn ${viewMode === 'photo' ? 'active' : ''}`}
@@ -219,10 +219,7 @@ export default function Hero({ onOpenHUD }) {
                 <div className="holo-card-overlay">
                   <div className="holo-badge">
                     <span className="holo-dot"></span>
-                    <span>Mahzil Sohail • Lead Dev</span>
-                  </div>
-                  <div className="holo-creds">
-                    <span>Superior Univ • SE</span>
+                    <span>Mahzil Sohail</span>
                   </div>
                 </div>
               </div>

@@ -148,7 +148,7 @@ export default function Contact() {
   return (
     <section className="contact section-padding" id="contact">
       <div className="section-header">
-        <span className="sub-title">Initialize Transmission</span>
+        <span className="sub-title">LET`S CONNECT</span>
         <h2 className="section-title">Get In Touch</h2>
         <div className="section-line"></div>
       </div>
@@ -156,12 +156,12 @@ export default function Contact() {
       <div className="contact-grid">
         {/* Left Column: Direct Methods & Communication */}
         <div className="contact-info">
-          <div className="contact-intro-badge">
+          {/* <div className="contact-intro-badge">
             <Terminal className="w-4 h-4 text-cyan-400" />
             <span>Direct Communications Hub</span>
-          </div>
+          </div> */}
 
-          <h3 className="contact-heading">Let&apos;s Build Something Remarkable</h3>
+          <h3 className="contact-heading">Let&apos;s Build Something Together</h3>
           <p className="contact-desc">
             I am currently open to full-stack software development roles, frontend engineering opportunities, and ambitious mobile application projects. Whether you have an open position, an engineering challenge, or just want to connect, my inbox is always open.
           </p>
@@ -174,7 +174,7 @@ export default function Contact() {
                   <Mail className="w-5 h-5 text-indigo-400" />
                 </div>
                 <div className="method-body">
-                  <span className="method-label">Direct Email</span>
+                  <span className="method-label">Email</span>
                   <a href="mailto:mahzilsohail1@gmail.com" className="method-value">
                     mahzilsohail1@gmail.com
                   </a>
@@ -201,7 +201,7 @@ export default function Contact() {
                   <Phone className="w-5 h-5 text-indigo-400" />
                 </div>
                 <div className="method-body">
-                  <span className="method-label">Direct Phone &amp; WhatsApp</span>
+                  <span className="method-label">Phone &amp; WhatsApp</span>
                   <a href="tel:+923238451415" className="method-value">
                     +92 323 8451415
                   </a>
@@ -228,7 +228,7 @@ export default function Contact() {
                   <MapPin className="w-5 h-5 text-sky-400" />
                 </div>
                 <div className="method-body">
-                  <span className="method-label">Location Base</span>
+                  <span className="method-label">Location</span>
                   <span className="method-value">Lahore, Pakistan (Open to Remote Worldwide)</span>
                 </div>
               </div>
@@ -262,7 +262,7 @@ export default function Contact() {
                   <span className="t-dot yellow"></span>
                   <span className="t-dot green"></span>
                 </div>
-                <span className="terminal-title">msg_transmission.protocol</span>
+                {/* <span className="terminal-title">msg_transmission.protocol</span> */}
               </div>
 
               {!isSubmitted ? (
