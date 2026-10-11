@@ -6,8 +6,6 @@ import {
   Search,
   X,
   Sparkles,
-  Volume2,
-  VolumeX,
   FileText,
   Mail,
   FolderGit2,
@@ -21,9 +19,7 @@ import { cyberAudio } from '../../lib/cyberAudio';
 
 export default function CommandCenter({
   isOpen,
-  onClose,
-  soundEnabled,
-  onToggleSound
+  onClose
 }) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -89,16 +85,6 @@ export default function CommandCenter({
       action: () => {
         document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
         onClose();
-      }
-    },
-    {
-      id: 'toggle-sound',
-      label: `Toggle Cyber Audio (${soundEnabled ? 'Mute' : 'Enable'})`,
-      icon: soundEnabled ? VolumeX : Volume2,
-      category: 'System',
-      action: () => {
-        onToggleSound();
-        cyberAudio?.playClick();
       }
     },
     {

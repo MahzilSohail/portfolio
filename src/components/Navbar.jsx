@@ -1,12 +1,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Terminal, Volume2, VolumeX, Sparkles } from 'lucide-react';
+import { Menu, X, Terminal, Sparkles } from 'lucide-react';
 import { cyberAudio } from '../lib/cyberAudio';
 
 export default function Navbar({
-  soundEnabled = true,
-  onToggleSound,
   onOpenHUD
 }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -90,7 +88,7 @@ export default function Navbar({
           </ul>
         </nav>
 
-        {/* Actions (HUD, Sound, Theme, Hamburger) */}
+        {/* Actions (HUD, Hamburger) */}
         <div className="header-actions">
           {/* HUD Command Palette Button */}
           <button
@@ -105,26 +103,6 @@ export default function Navbar({
             <Terminal className="w-4 h-4 text-cyan-400" />
             <span className="hud-btn-text">HUD</span>
             <kbd className="hud-kbd">⌘K</kbd>
-          </button>
-
-          {/* Sound Toggle */}
-          <button
-            onClick={() => {
-              if (onToggleSound) onToggleSound();
-            }}
-            className={`audio-toggle-btn ${soundEnabled ? 'active' : ''}`}
-            title={soundEnabled ? 'Mute Cyber Audio' : 'Enable Cyber Audio FX'}
-            aria-label="Toggle Cyber Sound"
-          >
-            {soundEnabled ? (
-              <div className="equalizer-bars">
-                <span className="bar-eq bar-1"></span>
-                <span className="bar-eq bar-2"></span>
-                <span className="bar-eq bar-3"></span>
-              </div>
-            ) : (
-              <VolumeX className="w-4 h-4" />
-            )}
           </button>
 
           {/* Hamburger Mobile Toggle */}

@@ -18,7 +18,6 @@ import { ArrowUp, Terminal } from 'lucide-react';
 import { cyberAudio } from '../lib/cyberAudio';
 
 export default function Home() {
-  const [soundEnabled, setSoundEnabled] = useState(true);
   const [isHUDOpen, setIsHUDOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [currentSection, setCurrentSection] = useState('home');
@@ -26,11 +25,6 @@ export default function Home() {
   useEffect(() => {
     // Lock dark mode
     document.documentElement.setAttribute('data-theme', 'dark');
-
-    const savedSound = localStorage.getItem('cyber_sound');
-    const isSoundOn = savedSound !== null ? savedSound === 'true' : true;
-    setSoundEnabled(isSoundOn);
-    cyberAudio?.setEnabled(isSoundOn);
 
     const handleScroll = () => {
       setShowScrollTop(window.scrollY > 400);
@@ -101,13 +95,6 @@ export default function Home() {
     };
   }, []);
 
-  const toggleSound = () => {
-    const next = !soundEnabled;
-    setSoundEnabled(next);
-    cyberAudio?.setEnabled(next);
-    localStorage.setItem('cyber_sound', String(next));
-  };
-
   const scrollToTop = () => {
     cyberAudio?.playWarp();
     window.scrollTo({
@@ -128,14 +115,10 @@ export default function Home() {
       <CommandCenter
         isOpen={isHUDOpen}
         onClose={() => setIsHUDOpen(false)}
-        soundEnabled={soundEnabled}
-        onToggleSound={toggleSound}
       />
 
       {/* Glassmorphic Navbar */}
       <Navbar
-        soundEnabled={soundEnabled}
-        onToggleSound={toggleSound}
         onOpenHUD={() => setIsHUDOpen(true)}
       />
 
