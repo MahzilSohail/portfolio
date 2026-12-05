@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getDb, verifyPassword, logActivity } from '../db/database.js';
+import { getDb, hashPassword, verifyPassword, logActivity } from '../db/database.js';
 import { ADMIN_COOKIE_NAME, signAdminToken, requireAdmin } from '../middleware/auth.js';
 import { createRateLimiter, getClientIp, resetRateLimit } from '../middleware/rateLimit.js';
 
@@ -69,6 +69,37 @@ router.get('/me', requireAdmin, (req, res) => {
       role: req.adminUser.role
     }
   });
+});
+
+router.post('/change-password', requireAdmin, (req, res) => {
+  try {
+    const currentPassword = req.body?.currentPassword;
+    const newPassword = req.body?.newPassword;
+
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ error: 'Current password and new password are required.' });
+    }
+    if (String(newPassword).length < 8) {
+      return res.status(400).json({ error: 'New password must be at least 8 characters.' });
+    }
+
+    const db = getDb();
+    const user = db.prepare('SELECT * FROM users WHERE id = ?').get(Number(req.adminUser.sub));
+    if (!user || !verifyPassword(currentPassword, user.password_hash)) {
+      return res.status(401).json({ error: 'Current password is incorrect.' });
+    }
+
+    db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(
+      hashPassword(newPassword),
+      user.id
+    );
+    logActivity('SECURITY', 'auth', `Admin password updated (${user.email})`);
+
+    return res.json({ success: true, message: 'Password updated successfully.' });
+  } catch (err) {
+    console.error('Change password error:', err);
+    return res.status(500).json({ error: 'Failed to update password.' });
+  }
 });
 
 export default router;

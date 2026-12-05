@@ -158,7 +158,9 @@ export default function AdminDashboard({ adminUser }) {
           </div>
         )}
 
-        {activeTab === 'overview' && <OverviewPanel overview={overview} />}
+        {activeTab === 'overview' && (
+          <OverviewPanel overview={overview} notify={notify} notifyError={notifyError} />
+        )}
         {activeTab === 'projects' && (
           <ProjectsPanel projects={projects} reload={loadAll} notify={notify} notifyError={notifyError} />
         )}
@@ -185,8 +187,33 @@ export default function AdminDashboard({ adminUser }) {
   );
 }
 
-function OverviewPanel({ overview }) {
+function OverviewPanel({ overview, notify, notifyError }) {
   const { stats = {}, recentActivity = [] } = overview;
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [savingPassword, setSavingPassword] = useState(false);
+
+  const handlePasswordChange = async (e) => {
+    e.preventDefault();
+    setSavingPassword(true);
+    try {
+      const res = await fetch('/api/auth/change-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword, newPassword })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to update password.');
+      setCurrentPassword('');
+      setNewPassword('');
+      notify('Admin password updated successfully.');
+    } catch (err) {
+      notifyError(err.message);
+    } finally {
+      setSavingPassword(false);
+    }
+  };
+
   const cards = [
     { label: 'Total Projects', value: stats.totalProjects ?? 0, sub: `${stats.publishedProjects ?? 0} published` },
     { label: 'Skills', value: stats.totalSkills ?? 0, sub: 'Across 4 categories' },
@@ -207,28 +234,59 @@ function OverviewPanel({ overview }) {
         ))}
       </div>
 
-      <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/70">
-        <h2 className="text-base font-semibold text-white flex items-center gap-2 mb-4">
-          <Activity className="w-4 h-4 text-cyan-400" />
-          <span>Recent Activity</span>
-        </h2>
-        {recentActivity.length === 0 ? (
-          <p className="text-sm text-slate-400">No activity recorded yet.</p>
-        ) : (
-          <ul className="divide-y divide-slate-800">
-            {recentActivity.map((log) => (
-              <li key={log.id} className="py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
-                <div>
-                  <span className="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 text-xs font-mono mr-2">
-                    {log.action}
-                  </span>
-                  <span className="text-slate-200">{log.details}</span>
-                </div>
-                <span className="text-xs text-slate-500">{new Date(log.created_at).toLocaleString()}</span>
-              </li>
-            ))}
-          </ul>
-        )}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 p-6 rounded-2xl border border-slate-800 bg-slate-900/70">
+          <h2 className="text-base font-semibold text-white flex items-center gap-2 mb-4">
+            <Activity className="w-4 h-4 text-cyan-400" />
+            <span>Recent Activity</span>
+          </h2>
+          {recentActivity.length === 0 ? (
+            <p className="text-sm text-slate-400">No activity recorded yet.</p>
+          ) : (
+            <ul className="divide-y divide-slate-800">
+              {recentActivity.map((log) => (
+                <li key={log.id} className="py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <div>
+                    <span className="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 text-xs font-mono mr-2">
+                      {log.action}
+                    </span>
+                    <span className="text-slate-200">{log.details}</span>
+                  </div>
+                  <span className="text-xs text-slate-500">{new Date(log.created_at).toLocaleString()}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <form onSubmit={handlePasswordChange} className="p-6 rounded-2xl border border-slate-800 bg-slate-900/70 space-y-3 h-fit">
+          <h2 className="text-base font-semibold text-white">Change Admin Password</h2>
+          <p className="text-xs text-slate-400">Update your owner CMS login password.</p>
+          <input
+            type="password"
+            required
+            placeholder="Current Password"
+            value={currentPassword}
+            onChange={(e) => setCurrentPassword(e.target.value)}
+            className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white"
+          />
+          <input
+            type="password"
+            required
+            minLength={8}
+            placeholder="New Password (min 8 chars)"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white"
+          />
+          <button
+            type="submit"
+            disabled={savingPassword}
+            className="w-full py-2 rounded-lg bg-cyan-500 text-slate-950 font-semibold text-sm hover:bg-cyan-400 disabled:opacity-50"
+          >
+            {savingPassword ? 'Updating...' : 'Update Password'}
+          </button>
+        </form>
       </div>
     </div>
   );

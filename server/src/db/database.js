@@ -174,15 +174,17 @@ function seedDatabase(db) {
     ).run(adminEmail, adminName, hashPassword(adminPassword), 'admin');
   }
 
-  const projectCount = db.prepare('SELECT COUNT(*) as count FROM projects').get().count;
-  if (projectCount === 0) {
-    const insertProj = db.prepare(`
-      INSERT INTO projects (
-        id, title, category, tag, github, live_demo, image, screenshots,
-        short_desc, tech, description, role, outcomes, challenges, icon, published, sort_order
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `);
-    seedProjects.forEach((p, idx) => {
+  const existingProjectIds = new Set(
+    db.prepare('SELECT id FROM projects').all().map((r) => r.id)
+  );
+  const insertProj = db.prepare(`
+    INSERT INTO projects (
+      id, title, category, tag, github, live_demo, image, screenshots,
+      short_desc, tech, description, role, outcomes, challenges, icon, published, sort_order
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  seedProjects.forEach((p, idx) => {
+    if (!existingProjectIds.has(p.id)) {
       insertProj.run(
         p.id,
         p.title,
@@ -202,8 +204,8 @@ function seedDatabase(db) {
         1,
         idx
       );
-    });
-  }
+    }
+  });
 
   const existingSkillNames = new Set(
     db.prepare('SELECT name FROM skills').all().map((r) => r.name)

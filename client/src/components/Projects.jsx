@@ -17,7 +17,10 @@ import {
   BarChart2,
   CheckCircle,
   Layers,
-  Award
+  Award,
+  ShoppingCart,
+  Code2,
+  Users
 } from 'lucide-react';
 import { GithubIcon } from './icons/BrandIcons';
 import { cyberAudio } from '../lib/cyberAudio';
@@ -73,6 +76,9 @@ export default function Projects() {
       case 'book': return <Book className="w-5 h-5 text-amber-400" />;
       case 'cpu': return <Cpu className="w-5 h-5 text-pink-400" />;
       case 'bar-chart': return <BarChart2 className="w-5 h-5 text-emerald-400" />;
+      case 'shopping-cart': return <ShoppingCart className="w-5 h-5 text-cyan-400" />;
+      case 'code': return <Code2 className="w-5 h-5 text-indigo-400" />;
+      case 'users': return <Users className="w-5 h-5 text-sky-400" />;
       default: return <Sparkles className="w-5 h-5 text-cyan-400" />;
     }
   };
