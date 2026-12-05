@@ -152,6 +152,64 @@ In the project directory, you can run:
 | `npm run build` | Builds the optimized production application for deployment. |
 | `npm run start` | Starts the production server after running `npm run build`. |
 | `npm run lint` | Runs ESLint to identify code quality issues and warnings. |
+| `npm test` | Runs automated unit & database/auth/CRUD tests (`node --test`). |
+
+---
+
+## Admin CMS & API Documentation
+
+This portfolio includes a full-stack backend API, embedded SQLite database (`node:sqlite`), JWT cookie authentication, rate limiting, and a protected Admin CMS at `/admin` (login at `/admin/login`).
+
+### Environment Variables
+
+Copy `.env.example` to `.env.local` and configure:
+
+- `ADMIN_EMAIL` / `ADMIN_PASSWORD` — Owner credentials seeded on first boot
+- `JWT_SECRET` — Secret key for signing HTTP-only JWT cookies
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_NOTIFY_EMAIL` — SMTP settings for contact form email notifications
+- `NEXT_PUBLIC_SITE_URL` — Public URL for Open Graph, `sitemap.xml`, and `robots.txt`
+
+### REST API Endpoints
+
+| Method | Endpoint | Auth | Description |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/auth/login` | Public (Rate-limited) | Owner login; sets HTTP-only JWT cookie |
+| `POST` | `/api/auth/logout` | Public | Clears admin session cookie |
+| `GET` | `/api/auth/me` | Admin | Returns authenticated admin user |
+| `GET` | `/api/projects` | Public / Admin (`?all=1`) | Lists published projects (filter by `category`, `tech`) |
+| `POST` | `/api/projects` | Admin | Creates a new project |
+| `GET` | `/api/projects/[id]` | Public / Admin | Fetches a single project by ID |
+| `PUT` | `/api/projects/[id]` | Admin | Updates or publishes/unpublishes a project |
+| `DELETE` | `/api/projects/[id]` | Admin | Deletes a project |
+| `GET` | `/api/skills` | Public / Admin (`?all=1`) | Lists skills grouped by category & academic courses |
+| `POST` | `/api/skills` | Admin | Creates a skill or academic course |
+| `PUT` | `/api/skills/[id]` | Admin | Updates a skill |
+| `DELETE` | `/api/skills/[id]` | Admin | Deletes a skill or course (`?type=course`) |
+| `GET` | `/api/experience` | Public / Admin (`?all=1`) | Lists work & internship experience entries |
+| `POST` | `/api/experience` | Admin | Creates an experience entry |
+| `PUT` | `/api/experience/[id]` | Admin | Updates an experience entry |
+| `DELETE` | `/api/experience/[id]` | Admin | Deletes an experience entry |
+| `GET` | `/api/education` | Public / Admin (`?all=1`) | Lists education timeline entries |
+| `POST` | `/api/education` | Admin | Creates an education entry |
+| `PUT` | `/api/education/[id]` | Admin | Updates an education entry |
+| `DELETE` | `/api/education/[id]` | Admin | Deletes an education entry |
+| `GET` | `/api/blog` | Public / Admin (`?all=1`) | Lists Markdown blog posts |
+| `POST` | `/api/blog` | Admin | Publishes a new Markdown blog post |
+| `GET` | `/api/blog/[slug]` | Public / Admin | Fetches a blog post by slug |
+| `PUT` | `/api/blog/[slug]` | Admin | Updates a blog post |
+| `DELETE` | `/api/blog/[slug]` | Admin | Deletes a blog post |
+| `POST` | `/api/contact` | Public (Rate-limited + Honeypot) | Validates, stores message in DB, and emails owner |
+| `GET` | `/api/messages` | Admin | Lists all received contact messages |
+| `PATCH` | `/api/messages/[id]` | Admin | Marks a message read/unread |
+| `DELETE` | `/api/messages/[id]` | Admin | Deletes a contact message |
+| `GET` | `/api/admin/overview` | Admin | Returns CMS counts and recent activity logs |
+| `POST` | `/api/upload` | Admin | Uploads project images to `public/uploads/` |
+
+### Docker Deployment
+
+```bash
+docker compose up --build -d
+```
 
 ---
 

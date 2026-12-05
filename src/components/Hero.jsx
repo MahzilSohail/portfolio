@@ -58,7 +58,7 @@ export default function Hero({ onOpenHUD }) {
   const stats = [
     { label: 'Academic CGPA', val: '3.75', sub: 'Superior University' },
     { label: 'Production Systems', val: '6+', sub: 'Web, Mobile & AI' },
-    { label: 'Internships', val: '3', sub: 'CodeAlpha, Oasis & Progree' },
+    { label: 'Internships', val: '2', sub: 'CodeAlpha & Oasis' },
     { label: 'Code Delivery', val: '100%', sub: 'Modern Architecture' }
   ];
 
@@ -70,6 +70,13 @@ export default function Hero({ onOpenHUD }) {
       <div className="hero-container">
         {/* Left Column: Hero Content */}
         <div className="hero-content">
+          {/* Status Badge */}
+          <div className="hero-status-pill">
+            <span className="status-ping">
+              <span className="status-ping-inner"></span>
+            </span>
+            <span className="status-text">AVAILABLE FOR INTERNSHIPS & ROLES</span>
+          </div>
 
           {/* Name & Title */}
           <h1 className="hero-name">
@@ -88,7 +95,7 @@ export default function Hero({ onOpenHUD }) {
 
           <p className="hero-description">
             Software Engineering student passionate about engineering clean, scalable, and user-centric
-            ecosystems. Crafting high-performance backends with <strong>NestJS</strong> &amp; <strong>PostgreSQL</strong>, fluid cross-platform mobile apps with <strong>Flutter</strong>, and immersive modern web applications with <strong>MERN Stack, React</strong> &amp; <strong>Three.js</strong>.
+            ecosystems. Crafting high-performance backends with <strong>MERN sTACK, NestJS</strong> &amp; <strong>PostgreSQL</strong>, fluid cross-platform mobile apps with <strong>Flutter</strong>, and immersive modern web applications with <strong>React</strong> &amp; <strong>Three.js</strong>.
           </p>
 
           {/* Action Buttons */}
@@ -135,7 +142,7 @@ export default function Hero({ onOpenHUD }) {
               <GithubIcon className="w-5 h-5" />
             </a>
             <a
-              href="https://www.linkedin.com/in/mahzilsohail/"
+              href="https://www.linkedin.com/in/mahzil-sohail-02412b371/"
               target="_blank"
               rel="noopener noreferrer"
               className="social-icon-btn"
@@ -186,7 +193,7 @@ export default function Hero({ onOpenHUD }) {
               }}
             >
               <Box className="w-4 h-4" />
-              <span>3D Interactive Core</span>
+              <span>3D Quantum Core</span>
             </button>
             <button
               className={`mode-btn ${viewMode === 'photo' ? 'active' : ''}`}
@@ -219,7 +226,10 @@ export default function Hero({ onOpenHUD }) {
                 <div className="holo-card-overlay">
                   <div className="holo-badge">
                     <span className="holo-dot"></span>
-                    <span>Mahzil Sohail</span>
+                    <span>Mahzil Sohail • Lead Dev</span>
+                  </div>
+                  <div className="holo-creds">
+                    <span>Superior Univ • SE</span>
                   </div>
                 </div>
               </div>

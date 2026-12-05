@@ -49,7 +49,7 @@ export default function Footer({ onOpenHUD }) {
               <ul>
                 <li><a href="/resume/Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a></li>
                 <li><a href="https://github.com/MahzilSohail" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                <li><a href="https://www.linkedin.com/in/mahzilsohail/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://www.linkedin.com/in/mahzil-sohail-02412b371/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
                 <li><a href="#contact">Contact</a></li>
               </ul>
             </div>
@@ -64,6 +64,11 @@ export default function Footer({ onOpenHUD }) {
           <p className="footer-copy">
             &copy; {new Date().getFullYear()} Mahzil Sohail. Crafted with React, Three.js &amp; Next.js.
           </p>
+
+          <div className="footer-system-status">
+            <span className="footer-status-dot"></span>
+            <span>All Systems Operational • 60 FPS Engine</span>
+          </div>
 
           <div className="footer-socials">
             <a
